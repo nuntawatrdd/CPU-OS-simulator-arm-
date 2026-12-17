@@ -3,8 +3,12 @@ name: Build macOS (Apple Silicon)
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach files to a GitHub Release
 
 jobs:
   test:
@@ -18,7 +22,7 @@ jobs:
 
   build-macos-arm64:
     needs: test
-    runs-on: macos-14            # Apple Silicon (arm64) runner
+    runs-on: macos-latest        # arm64 (Apple Silicon) runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -33,9 +37,30 @@ jobs:
           APP=$(ls -d build/bin/*.app | head -1)
           echo "APP=$APP" >> "$GITHUB_ENV"
           codesign --force --deep --sign - "$APP"
-      - name: Zip the app
-        run: ditto -c -k --keepParent "$APP" CPU-OS-Simulator-macos-arm64.zip
+          file "$APP/Contents/MacOS/"*
+      - name: Make .dmg and .zip
+        run: |
+          mkdir dmg-stage
+          cp -R "$APP" dmg-stage/
+          ln -s /Applications dmg-stage/Applications
+          cat > "dmg-stage/READ ME FIRST.txt" <<'TXT'
+          1. Drag "CPU-OS Simulator" onto the Applications folder.
+          2. First launch: macOS may say the app is from an unidentified developer.
+             Right-click the app, choose Open, then Open again.
+             Or run in Terminal:  xattr -cr "/Applications/CPU-OS Simulator.app"
+          TXT
+          hdiutil create -volname "CPU-OS Simulator" -srcfolder dmg-stage -ov -format UDZO CPU-OS-Simulator-macos-arm64.dmg
+          ditto -c -k --keepParent "$APP" CPU-OS-Simulator-macos-arm64.zip
       - uses: actions/upload-artifact@v4
         with:
           name: CPU-OS-Simulator-macos-arm64
-          path: CPU-OS-Simulator-macos-arm64.zip
+          path: |
+            CPU-OS-Simulator-macos-arm64.dmg
+            CPU-OS-Simulator-macos-arm64.zip
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            CPU-OS-Simulator-macos-arm64.dmg
+            CPU-OS-Simulator-macos-arm64.zip
