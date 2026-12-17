@@ -13,7 +13,7 @@ The original is a closed-source 32-bit Windows program; nothing from it is bundl
 
 **In a browser (no build):** open `frontend/dist/index.html`.
 
-**Tests:** `node --test test/`
+**Tests:** `node --test`
 
 **macOS app (Apple Silicon):** the GitHub Actions workflow `Build macOS (Apple Silicon)` builds `CPU-OS Simulator.app` on a `macos-14` arm64 runner.
 Download the artifact `CPU-OS-Simulator-macos-arm64` from the run, unzip it, then:
