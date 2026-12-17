@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "CPU-OS Simulator",
+  "outputfilename": "CPU-OS-Simulator",
+  "frontend:dir": "frontend",
+  "assetdir": "frontend/dist",
+  "info": {
+    "companyName": "Personal project",
+    "productName": "CPU-OS Simulator",
+    "productVersion": "0.1.0",
+    "comments": "Re-implementation of a teaching CPU simulator for macOS (Apple Silicon)"
+  }
+}

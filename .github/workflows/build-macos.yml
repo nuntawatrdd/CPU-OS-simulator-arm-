@@ -1,0 +1,41 @@
+name: Build macOS (Apple Silicon)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/
+
+  build-macos-arm64:
+    needs: test
+    runs-on: macos-14            # Apple Silicon (arm64) runner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.2
+      - name: Build .app (darwin/arm64)
+        run: wails build -platform darwin/arm64 -clean
+      - name: Ad-hoc sign (required to launch on Apple Silicon)
+        run: |
+          APP=$(ls -d build/bin/*.app | head -1)
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          codesign --force --deep --sign - "$APP"
+      - name: Zip the app
+        run: ditto -c -k --keepParent "$APP" CPU-OS-Simulator-macos-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CPU-OS-Simulator-macos-arm64
+          path: CPU-OS-Simulator-macos-arm64.zip

@@ -1,0 +1,4 @@
+build/bin/
+frontend/wailsjs/
+node_modules/
+*.tmp.*

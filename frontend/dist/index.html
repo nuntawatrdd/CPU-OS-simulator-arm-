@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU-OS Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>CPU-OS Simulator <span class="tag">port · phase 1: CPU</span></h1>
+  <nav class="tabs">
+    <button class="on" data-tab="cpu">CPU</button>
+    <button disabled title="Phase 2">OS (coming)</button>
+    <button disabled title="Phase 3">STL compiler (coming)</button>
+  </nav>
+</header>
+
+<main id="cpu">
+  <section class="panel prog">
+    <h2>Program</h2>
+    <div class="row">
+      <label>Name <input id="pname" value="MyProgram"></label>
+      <label>Base address <input id="pbase" type="number" value="0" min="0"></label>
+    </div>
+    <textarea id="src" spellcheck="false" aria-label="Program source"></textarea>
+    <div id="asmerr" class="err" hidden></div>
+    <div class="row">
+      <button id="load" class="primary">Load into memory</button>
+      <select id="saved" aria-label="Saved programs"></select>
+      <button id="save">Save</button><button id="open">Load saved</button><button id="del" class="ghost">Delete</button>
+    </div>
+    <details><summary>Instruction cheat sheet</summary>
+<pre class="cheat">MOV #5, R00     ; # = literal, h41 = hex (#h41)
+ADD R00, R01    ; R01 = R01 + R00      (SUB MUL DIV same)
+CMP #3, R02     ; Z: R02 = 3   N: R02 &lt; 3
+JLT $Loop       ; N set     JGT: Z,N clear
+JEQ / JNE       ; Z set / Z clear   JMP: always
+LDB 16, R03     ; load byte   (LDW = 2 bytes)
+STB R03, @R04   ; @R04 = address held in R04
+STW R01, @200   ; @200 = address held in memory 200
+PSH R01 / POP R02    MSF + CAL $Sub ... RET
+OUT 120, 0      ; print string at address 120
+IN R01, 0       ; read a char (waits for input)
+HLT             ; last instruction of every program</pre></details>
+  </section>
+
+  <section class="panel imem">
+    <h2>Instruction memory <small>double-click = run that instruction alone</small></h2>
+    <div class="scroll tall"><table id="itable"><thead><tr><th>PAdd</th><th>LAdd</th><th>Instruction</th></tr></thead><tbody></tbody></table></div>
+    <div class="ctl">
+      <button id="step" class="primary">Step</button>
+      <button id="run">Run</button>
+      <button id="stop" class="ghost">Stop</button>
+      <button id="reset" class="ghost">Reset CPU</button>
+      <label class="speed">Slow <input id="speed" type="range" min="1" max="100" value="60"> Fast</label>
+    </div>
+    <div id="status" class="status">No program loaded</div>
+  </section>
+
+  <section class="panel regs">
+    <h2>Register set <button id="fmt" class="mini">Dec</button></h2>
+    <table id="rtable"><tbody></tbody></table>
+    <h2>Status flags</h2>
+    <label class="flag"><input type="checkbox" id="fz"> Z (zero)</label>
+    <label class="flag"><input type="checkbox" id="fn"> N (negative)</label>
+  </section>
+
+  <section class="panel stack">
+    <h2>Program stack</h2>
+    <div class="scroll short"><table id="stable"><tbody></tbody></table></div>
+    <div class="row"><input id="sval" type="number" value="0" aria-label="Stack value"><button id="push" class="mini">Push</button><button id="pop" class="mini">Pop</button></div>
+  </section>
+
+  <section class="panel dmem">
+    <h2>Program data memory <small>8 bytes per line · hex</small></h2>
+    <div class="scroll tall"><table id="dtable"><thead><tr><th>LAdd</th><th>B0</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>B6</th><th>B7</th><th>Data</th></tr></thead><tbody></tbody></table></div>
+    <div class="row init">
+      <label>Address <input id="daddr" type="number" value="0" min="0"></label>
+      <select id="dtype"><option value="int">Integer (word)</option><option value="byte">Byte</option><option value="bool">Boolean</option><option value="str">String</option></select>
+      <input id="dval" value="0" aria-label="Value">
+      <button id="dupd" class="mini">Update</button>
+    </div>
+  </section>
+
+  <section class="panel con">
+    <h2>Console <button id="cclear" class="mini">Clear</button></h2>
+    <pre id="out" aria-live="polite"></pre>
+    <div class="row"><input id="cin" placeholder="type input, press Enter" maxlength="64"><button id="csend" class="mini">Send</button></div>
+  </section>
+</main>
+
+<footer>Re-implementation for macOS (Apple Silicon) / any platform. Unverified details of the original are listed in README.md.</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
