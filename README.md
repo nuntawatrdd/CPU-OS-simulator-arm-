@@ -9,6 +9,17 @@ The original is a closed-source 32-bit Windows program; nothing from it is bundl
 | STL compiler (high-level teaching language to CPU instructions) | Phase 3: in progress |
 | OS simulator (processes, scheduling, semaphores, IPC) | Phase 2: not started, needs more information about the original |
 
+## The original simulator on Apple Silicon (Wine)
+
+`mac/install.command` builds `~/Applications/CPU-OS Simulator.app` containing Wine, the VB6 and MFC runtimes and the original simulator, downloaded from the author's site. Needs [Homebrew](https://brew.sh).
+
+```sh
+bash ~/Downloads/install.command
+```
+
+Run it with `bash` (macOS blocks double-clicking downloaded scripts). Save your work in Documents, not inside the app.
+This Wine build needs Rosetta 2, which Apple plans to limit from macOS 28.
+
 ## Run
 
 **In a browser (no build):** open `frontend/dist/index.html`.

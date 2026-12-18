@@ -12,13 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run the installer script
+        timeout-minutes: 20
         run: bash mac/install.command
-      - name: Launch and screenshot
+      - name: Move the app, launch it
         run: |
-          open "$HOME/Applications/CPU-OS Simulator.app"
+          mv "$HOME/Applications/CPU-OS Simulator.app" /Applications/
+          open "/Applications/CPU-OS Simulator.app"
           sleep 60
-          screencapture -x screen.png
           pgrep -fl CPUSimulator || { echo "simulator is not running"; exit 1; }
+      - name: Screenshot
+        if: always()
+        run: screencapture -x screen.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
