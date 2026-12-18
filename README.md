@@ -14,7 +14,7 @@ The original is a closed-source 32-bit Windows program; nothing from it is bundl
 `mac/install.command` builds `~/Applications/CPU-OS Simulator.app` containing Wine, the VB6 and MFC runtimes and the original simulator, downloaded from the author's site. Needs [Homebrew](https://brew.sh).
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/nuntawatrdd/CPU-OS-simulator-arm-/feat/wine-mac/mac/install.command -o ~/Downloads/install.command && bash ~/Downloads/install.command
+curl -fsSL https://raw.githubusercontent.com/nuntawatrdd/CPU-OS-simulator-arm-/main/mac/install.command -o ~/Downloads/install.command && bash ~/Downloads/install.command
 ```
 
 Run it with `bash` (macOS blocks double-clicking downloaded scripts). Save your work in Documents, not inside the app.
