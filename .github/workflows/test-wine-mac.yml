@@ -2,29 +2,30 @@ name: Test original simulator on macOS (Wine)
 
 on:
   push:
-    branches: [feat/wine-mac]
+    branches: [feat/wine-tests]
   workflow_dispatch:
 
 jobs:
-  install-and-launch:
+  features:
     runs-on: macos-latest # Apple Silicon
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Run the installer script
+      - name: Install
         timeout-minutes: 20
-        run: bash mac/install.command
-      - name: Move the app, launch it
         run: |
+          bash mac/install.command
           mv "$HOME/Applications/CPU-OS Simulator.app" /Applications/
-          open "/Applications/CPU-OS Simulator.app"
-          sleep 60
-          pgrep -fl CPUSimulator || { echo "simulator is not running"; exit 1; }
-      - name: Screenshot
-        if: always()
-        run: screencapture -x screen.png
+      - name: Bigger screen
+        continue-on-error: true
+        run: |
+          brew install displayplacer
+          displayplacer list
+      - name: Explore the UI
+        timeout-minutes: 5
+        run: bash mac/test/run.sh explore.ahk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshot
-          path: screen.png
+          name: shots
+          path: shots
