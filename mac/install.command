@@ -13,7 +13,7 @@ WINE_VER=11.23
 WINE_URL="https://github.com/Gcenx/macOS_Wine_builds/releases/download/$WINE_VER/wine-devel-$WINE_VER-macos-x64.tar.xz"
 WINE_SHA=65b8b5c9a3efce2c9048e3f1210d2e16800266fd641b4ed608a74332fad23a40
 SIM_URL="https://teach-sim.com/wp-content/uploads/2021/05/cpu-os-simulator-7-5-50-4.zip"
-SIM_SHA=130e8bf41bbc3d39de13bf242f234dc3d02e8e48af0b93c20afff9e5c1e2e0c0
+SIM_SHA=01d6a94a9a7f1f23623e7e3623eb49ba3e1363cfbe8d83b20a5d941be2da4e70
 
 say_step() { printf '\n==> %s\n' "$1"; }
 fail() { printf '\nERROR: %s\n' "$1" >&2; exit 1; }
