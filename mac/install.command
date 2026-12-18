@@ -45,7 +45,7 @@ cd "$CACHE"
 say_step "Downloading Wine $WINE_VER"
 fetch "$WINE_URL" wine.tar.xz "$WINE_SHA"
 # stop a simulator that is still running before replacing Wine (the prefix is kept)
-old="$(find "$BASE/wine" -path '*/wine/bin/wineserver' 2>/dev/null | head -1)"
+old="$(find "$BASE/wine" -path '*/wine/bin/wineserver' 2>/dev/null | head -1 || true)"
 [ -z "$old" ] || "$old" -k 2>/dev/null || true
 rm -rf "$BASE/wine" && mkdir -p "$BASE/wine"
 tar -xf wine.tar.xz -C "$BASE/wine"
