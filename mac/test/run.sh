@@ -1,5 +1,5 @@
 #!/bin/bash
-# Drives the installed simulator with AutoHotkey inside Wine. Usage: run.sh <script.ahk>
+# Drives the installed simulator with AutoHotkey inside Wine. Usage: run.sh <script.ahk> [arg]
 set -euo pipefail
 BASE="/Applications/CPU-OS Simulator.app/Contents/Resources"
 export WINEPREFIX="$BASE/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
@@ -11,7 +11,8 @@ mkdir -p "$T" shots
 unzip -oq ahk.zip AutoHotkeyU32.exe -d "$T"
 cp mac/test/*.ahk "$T/"
 cd "$SIMDIR"
-"$WINE" 'C:\test\AutoHotkeyU32.exe' /ErrorStdOut "C:\\test\\$1" "$("$WINE" winepath -w "$SIMDIR" | tr -d '\r')"
+"$WINE" 'C:\test\AutoHotkeyU32.exe' /ErrorStdOut "C:\\test\\$1" "$("$WINE" winepath -w "$SIMDIR" | tr -d '\r')" "${2:-}" || echo "script exit $?"
 cd - >/dev/null
 cp "$T"/*.txt shots/ 2>/dev/null || true
-screencapture -x "shots/${1%.ahk}.png"
+screencapture -x "shots/${2:-main}.png"
+"$(dirname "$WINE")/wineserver" -k || true

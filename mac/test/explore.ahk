@@ -3,11 +3,16 @@
 #SingleInstance Force
 DetectHiddenWindows, Off
 SetTitleMatchMode, 2
-out := A_ScriptDir . "\explore.txt"
+btn = %2%
+out := A_ScriptDir . "\" . (btn ? btn : "main") . ".txt"
 FileDelete, %out%
 Run, CPUSimulator.exe, %1%
 WinWait, CPU Simulator,, 90
 Sleep, 8000
+if btn {
+    ControlClick, %btn%, CPU Simulator,,,, NA
+    Sleep, 8000
+}
 WinGet, ids, List
 Loop, %ids%
 {
